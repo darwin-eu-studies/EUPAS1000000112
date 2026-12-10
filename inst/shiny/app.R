@@ -1,0 +1,43 @@
+# Copyright 2026 European Medicines Agency
+#
+# This software is developed by the DARWIN EU Coordination Centre
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# This study code contains unmodified open source dependencies.
+
+library(DarwinShinyModules)
+library(shinydashboard)
+
+overview <- DarwinShinyModules::Text$new(
+  markdown = readLines("./overview.md")
+)
+
+characteristics <- DarwinShinyModules::Text$new(
+  markdown = readLines("./characteristics.md")
+)
+
+survival <- DarwinShinyModules::Text$new(
+  markdown = readLines("./survival.md")
+)
+
+shiny <- list(
+  Overview = overview,
+  Characteristics = characteristics,
+  Survival = survival
+)
+
+DarwinShinyModules::launchDarwinDashboardApp(
+  appStructure = shiny,
+  title = "EUPAS1000000112"
+)
